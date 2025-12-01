@@ -1,38 +1,63 @@
-# Caravan App
+# Caravan Reservation System
 
-This is a Next.js application for managing caravan-related activities.
+This project is a simple application to manage caravan reservations.
 
-## Getting Started
+## Features
 
-First, run the development server:
+*   Create new caravan reservations.
+*   Check for conflicts with existing reservations.
+*   Uses AWS DynamoDB for data persistence.
+
+## Architecture
+
+*   Python backend with a service layer and a data access layer.
+*   Utilizes the `boto3` library for AWS interactions.
+
+## Setup and Installation
+
+Follow these steps to get the project running:
+
+1.  **Create Python Virtual Environment:**
+    ```bash
+    python3 -m venv .venv
+    ```
+
+2.  **Activate Virtual Environment:**
+    ```bash
+    source .venv/bin/activate
+    ```
+
+3.  **Install Dependencies:**
+    ```bash
+    pip install boto3
+    ```
+
+4.  **Install and Configure AWS CLI:**
+    If not already installed, refer to the [AWS CLI Documentation](https://docs.aws.amazon.com/cli/latest/userguide/getting-started-install.html) to install it.
+    You will need to configure your AWS credentials. Run the following command and follow the prompts to enter your access key, secret access key, default region, etc.:
+    ```bash
+    aws configure
+    ```
+    Alternatively, you can set environment variables:
+    ```bash
+    export AWS_ACCESS_KEY_ID="YOUR_ACCESS_KEY"
+    export AWS_SECRET_ACCESS_KEY="YOUR_SECRET_ACCESS_KEY"
+    export AWS_DEFAULT_REGION="your-aws-region" # e.g., us-east-1
+    ```
+
+5.  **Create DynamoDB Table:**
+    Use the `create_table.sh` script provided in the project root to create the DynamoDB table.
+    ```bash
+    bash create_table.sh
+    ```
+    This script will create a table named `CaravanReservations` with `reservation_id` as the partition key, and add a Global Secondary Index (GSI) named `CaravanIndex` with `caravan_id` as its partition key.
+
+## How to Run
+
+Once all the setup is complete, you can run the application using the following command:
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+.venv/bin/python src/app.py
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
-
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/basic-features/font-optimization) to automatically optimize and load Inter, a custom Google Font.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js/) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=project_id&utm_source=next-example&utm_campaign=create-next-app).
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/deployment) for more details.
+This script will demonstrate various scenarios of the caravan reservation system, attempting to save and retrieve data from DynamoDB.
